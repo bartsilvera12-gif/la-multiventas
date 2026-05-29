@@ -1,0 +1,722 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Sora", "Poppins", system-ui, sans-serif;
+  --font-sans: "Inter", "Nunito Sans", system-ui, sans-serif;
+  --font-serif: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-royal: var(--brand-royal);
+  --color-brand-mid: var(--brand-mid);
+  --color-brand-night: var(--brand-night);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-muted: var(--brand-muted);
+  --color-brand-gold: var(--brand-gold);
+  --color-brand-gold-soft: var(--brand-gold-soft);
+
+  /* M&G luxury palette (admin) */
+  --color-mg-magenta: var(--mg-magenta);
+  --color-mg-magenta-soft: var(--mg-magenta-soft);
+  --color-mg-magenta-deep: var(--mg-magenta-deep);
+  --color-mg-pink: var(--mg-pink);
+  --color-mg-gold: var(--mg-gold);
+  --color-mg-gold-soft: var(--mg-gold-soft);
+  --color-mg-gold-deep: var(--mg-gold-deep);
+  --color-mg-black: var(--mg-black);
+  --color-mg-night: var(--mg-night);
+  --color-mg-ink: var(--mg-ink);
+  --color-mg-ink-soft: var(--mg-ink-soft);
+  --color-mg-line: var(--mg-line);
+  --color-mg-text: var(--mg-text);
+  --color-mg-muted: var(--mg-muted);
+
+  --shadow-glow: 0 20px 60px -20px color-mix(in oklab, var(--brand-royal) 60%, transparent);
+  --shadow-card: 0 8px 30px -12px color-mix(in oklab, var(--brand-deep) 25%, transparent);
+  --shadow-elevated: 0 24px 50px -20px color-mix(in oklab, var(--brand-deep) 40%, transparent);
+  --shadow-mg-glow: 0 24px 70px -18px color-mix(in oklab, var(--mg-magenta) 55%, transparent);
+  --shadow-mg-gold: 0 18px 50px -20px color-mix(in oklab, var(--mg-gold) 45%, transparent);
+}
+
+:root {
+  --radius: 1rem;
+
+  /* Brand palette (mapped from hex spec) */
+  --brand-deep: oklch(0.36 0.14 264);    /* #1D3C7E */
+  --brand-royal: oklch(0.34 0.22 268);   /* #162AB9 */
+  --brand-mid: oklch(0.33 0.19 266);     /* #1A339B */
+  --brand-night: oklch(0.17 0.07 264);   /* #08142E */
+  --brand-soft: oklch(0.97 0.02 248);    /* #EBF4FD */
+  --brand-muted: oklch(0.56 0.07 268);   /* #6472AC */
+  --brand-gold: oklch(0.82 0.15 86);     /* logo gold accent */
+  --brand-gold-soft: oklch(0.94 0.08 88);
+
+  /* L&A Multiventas — admin palette (azul #1A3D8F / dorado #D4A02A / blanco) */
+  /* Los tokens conservan el prefijo legacy "mg-" para no romper clases consumidoras,
+     pero ahora resuelven a la paleta L&A. "magenta" = azul, "gold" = dorado. */
+  --mg-magenta: oklch(0.41 0.16 268);        /* #1A3D8F azul L&A principal */
+  --mg-magenta-soft: oklch(0.55 0.16 263);   /* #2A5BC4 azul medio para gradientes */
+  --mg-magenta-deep: oklch(0.27 0.13 268);   /* #0F2557 azul profundo */
+  --mg-pink: oklch(0.78 0.10 75);            /* dorado claro como acento suave */
+  --mg-gold: oklch(0.73 0.13 80);            /* #D4A02A dorado L&A principal */
+  --mg-gold-soft: oklch(0.91 0.08 82);       /* #F5E7BF dorado claro */
+  --mg-gold-deep: oklch(0.58 0.13 75);       /* dorado profundo */
+  --mg-black: oklch(0.20 0.06 268);          /* azul casi negro (modo dark fallback) */
+  --mg-night: oklch(0.27 0.13 268);          /* fondo deep modo dark */
+  --mg-ink: oklch(0.32 0.13 268);            /* card bg modo dark */
+  --mg-ink-soft: oklch(0.38 0.12 268);       /* card hover modo dark */
+  --mg-line: oklch(1 0 0 / 12%);             /* borde sutil */
+  --mg-text: oklch(0.97 0.01 250);           /* texto modo dark */
+  --mg-muted: oklch(0.74 0.04 250);          /* texto secundario modo dark */
+
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.17 0.07 264);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.17 0.07 264);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.17 0.07 264);
+  --primary: var(--brand-royal);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: var(--brand-soft);
+  --secondary-foreground: var(--brand-deep);
+  --muted: oklch(0.97 0.01 260);
+  --muted-foreground: var(--brand-muted);
+  --accent: var(--brand-soft);
+  --accent-foreground: var(--brand-deep);
+  --destructive: oklch(0.6 0.22 25);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.92 0.02 260);
+  --input: oklch(0.92 0.02 260);
+  --ring: var(--brand-royal);
+}
+
+.dark {
+  --background: var(--brand-night);
+  --foreground: oklch(0.98 0.01 250);
+  --card: oklch(0.22 0.08 264);
+  --card-foreground: oklch(0.98 0.01 250);
+  --popover: oklch(0.22 0.08 264);
+  --popover-foreground: oklch(0.98 0.01 250);
+  --primary: oklch(0.98 0.01 250);
+  --primary-foreground: var(--brand-deep);
+  --secondary: oklch(0.27 0.09 264);
+  --secondary-foreground: oklch(0.98 0.01 250);
+  --muted: oklch(0.27 0.09 264);
+  --muted-foreground: oklch(0.75 0.04 260);
+  --accent: oklch(0.27 0.09 264);
+  --accent-foreground: oklch(0.98 0.01 250);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.7 0.15 268);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+  body {
+    background:
+      linear-gradient(180deg, oklch(1 0 0) 0%, oklch(0.985 0.01 250) 42%, oklch(1 0 0) 100%);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+}
+
+/* ============================================================
+   M&G ADMIN — luxury theme scope
+   Applied via `.mg-admin` wrapper on the admin layout root.
+   ============================================================ */
+/* L&A admin — modo claro por default (panel sobrio, blanco/azul/dorado).
+   .mg-admin sin .mg-light usa el modo claro; agregar .mg-light es noop.
+   Si el usuario activa "dark", se aplica .mg-dark abajo. */
+.mg-admin {
+  --background: oklch(0.985 0.005 250);          /* #F8FAFC */
+  --foreground: oklch(0.21 0.05 264);            /* #0F172A */
+  --card: oklch(1 0 0);                          /* #FFFFFF */
+  --card-foreground: oklch(0.21 0.05 264);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.21 0.05 264);
+  --primary: var(--mg-magenta);                  /* azul L&A */
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.96 0.02 250);
+  --secondary-foreground: oklch(0.21 0.05 264);
+  --muted: oklch(0.96 0.02 250);
+  --muted-foreground: oklch(0.50 0.04 250);      /* #64748B */
+  --accent: color-mix(in oklab, var(--mg-magenta) 8%, white);
+  --accent-foreground: oklch(0.21 0.05 264);
+  --destructive: oklch(0.60 0.22 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.92 0.02 250);                /* #E2E8F0 */
+  --input: oklch(0.92 0.02 250);
+  --ring: var(--mg-magenta);
+  color-scheme: light;
+
+  /* Aliases L&A semánticos sobre los tokens legacy (mismos valores en modo claro) */
+  --la-text: oklch(0.21 0.05 264);
+  --la-muted: oklch(0.50 0.04 250);
+  --la-bg: oklch(0.985 0.005 250);
+  --la-surface: oklch(1 0 0);
+  --la-line: oklch(0.92 0.02 250);
+}
+
+/* En modo claro los tokens "ink/night/black" (heredados, usados en cards/sidebars)
+   deben resolver a blancos/grises claros para no romper layouts existentes. */
+.mg-admin:not(.mg-dark) {
+  --mg-black: oklch(0.985 0.005 250);            /* fondo general claro */
+  --mg-night: oklch(1 0 0);                      /* topbar/header */
+  --mg-ink: oklch(1 0 0);                        /* cards */
+  --mg-ink-soft: oklch(0.97 0.01 250);           /* card hover */
+  --mg-line: oklch(0 0 0 / 8%);                  /* bordes claros */
+  --mg-text: oklch(0.21 0.05 264);
+  --mg-muted: oklch(0.50 0.04 250);
+  /* "pink" como acento dorado suave para hovers/icons sobre fondo claro */
+  --mg-pink: oklch(0.55 0.16 263);               /* hover = azul medio en claro */
+}
+
+/* Modo dark opcional (azul deep L&A en vez de magenta) */
+.mg-admin.mg-dark {
+  --background: var(--mg-black);
+  --foreground: var(--mg-text);
+  --card: var(--mg-ink);
+  --card-foreground: var(--mg-text);
+  --popover: var(--mg-ink);
+  --popover-foreground: var(--mg-text);
+  --primary: var(--mg-gold);
+  --primary-foreground: oklch(0.21 0.05 264);
+  --secondary: var(--mg-ink-soft);
+  --secondary-foreground: var(--mg-text);
+  --muted: var(--mg-ink-soft);
+  --muted-foreground: var(--mg-muted);
+  --accent: color-mix(in oklab, var(--mg-gold) 18%, var(--mg-ink));
+  --accent-foreground: var(--mg-text);
+  --destructive: oklch(0.66 0.24 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: var(--mg-line);
+  --input: oklch(1 0 0 / 12%);
+  --ring: var(--mg-gold);
+  color-scheme: dark;
+}
+
+@layer utilities {
+  .bg-brand-gradient {
+    background-image: linear-gradient(135deg, var(--brand-night) 0%, var(--brand-deep) 45%, var(--brand-royal) 100%);
+  }
+  .bg-brand-radial {
+    background-image:
+      radial-gradient(at 20% 10%, color-mix(in oklab, var(--brand-royal) 50%, transparent) 0px, transparent 50%),
+      radial-gradient(at 80% 90%, color-mix(in oklab, var(--brand-deep) 60%, transparent) 0px, transparent 50%),
+      linear-gradient(180deg, var(--brand-night), color-mix(in oklab, var(--brand-night) 80%, var(--brand-royal)));
+  }
+  .text-brand-gradient {
+    background-image: linear-gradient(135deg, var(--brand-royal), color-mix(in oklab, var(--brand-royal) 30%, white));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .glow-ring {
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--brand-royal) 30%, transparent),
+                0 20px 60px -20px color-mix(in oklab, var(--brand-royal) 55%, transparent);
+  }
+  .glass {
+    background: color-mix(in oklab, white 70%, transparent);
+    backdrop-filter: saturate(180%) blur(14px);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+  }
+  .glass-dark {
+    background: color-mix(in oklab, var(--brand-night) 55%, transparent);
+    backdrop-filter: saturate(180%) blur(14px);
+  }
+  .card-hover {
+    transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s, border-color .35s;
+  }
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-elevated);
+    border-color: color-mix(in oklab, var(--brand-royal) 35%, transparent);
+  }
+  .product-gallery-scene {
+    isolation: isolate;
+  }
+  .product-gallery-image {
+    transform: scale(1.01);
+    transition: filter .35s cubic-bezier(.2,.7,.2,1), transform .35s cubic-bezier(.2,.7,.2,1);
+  }
+  .product-gallery-alt {
+    opacity: 0;
+  }
+  .group:hover .product-gallery-alt {
+    animation: product-gallery-cycle var(--gallery-duration) linear infinite;
+    animation-delay: var(--gallery-delay);
+  }
+  .group:hover .product-gallery-image {
+    filter: saturate(1.05) contrast(1.03);
+    transform: scale(1.06);
+  }
+  .btn-glow {
+    box-shadow: 0 10px 30px -10px color-mix(in oklab, var(--brand-royal) 70%, transparent);
+  }
+  .dots-ring {
+    background-image: radial-gradient(circle, currentColor 1px, transparent 1.5px);
+    background-size: 12px 12px;
+  }
+  .animate-fade-up { animation: fade-up .6s cubic-bezier(.2,.7,.2,1) both; }
+  .animate-float { animation: float 6s ease-in-out infinite; }
+  .animate-float-slow { animation: float 9s ease-in-out infinite; }
+  .animate-spin-slow { animation: spin 20s linear infinite; }
+  .animate-spin-slower { animation: spin 40s linear infinite; }
+  .animate-pulse-glow { animation: pulse-glow 2.4s ease-in-out infinite; }
+  .animate-marquee { animation: marquee 28s linear infinite; }
+  .animate-shine { animation: shine 2.6s ease-in-out infinite; }
+  .animate-gradient-shift {
+    background-size: 200% 200%;
+    animation: gradient-shift 8s ease infinite;
+  }
+
+  /* Scroll-reveal staggered grid for premium product reveal */
+  .reveal-grid > * {
+    opacity: 0;
+    transform: translateY(28px) scale(.96);
+    transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1);
+    will-change: transform, opacity;
+  }
+  .reveal-grid.is-visible > * {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  .reveal-grid.is-visible > *:nth-child(1) { transition-delay: 60ms; }
+  .reveal-grid.is-visible > *:nth-child(2) { transition-delay: 140ms; }
+  .reveal-grid.is-visible > *:nth-child(3) { transition-delay: 220ms; }
+  .reveal-grid.is-visible > *:nth-child(4) { transition-delay: 300ms; }
+  .reveal-grid.is-visible > *:nth-child(5) { transition-delay: 380ms; }
+  .reveal-grid.is-visible > *:nth-child(6) { transition-delay: 460ms; }
+  .reveal-grid.is-visible > *:nth-child(7) { transition-delay: 540ms; }
+  .reveal-grid.is-visible > *:nth-child(8) { transition-delay: 620ms; }
+  .reveal-grid.is-visible > *:nth-child(n+9) { transition-delay: 700ms; }
+
+  /* Premium card with sheen sweep on hover */
+  .premium-card { position: relative; isolation: isolate; }
+  .premium-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 35%, color-mix(in oklab, white 55%, transparent) 50%, transparent 65%);
+    transform: translateX(-130%);
+    transition: transform .9s cubic-bezier(.2,.7,.2,1);
+    border-radius: inherit;
+    mix-blend-mode: overlay;
+  }
+  .premium-card:hover::before { transform: translateX(130%); }
+
+  /* Decorative golden underline accent (uses royal blue here, not gold) */
+  .accent-underline {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 4px;
+  }
+  .accent-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    width: 48px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--brand-royal), color-mix(in oklab, var(--brand-royal) 30%, white));
+  }
+
+  .text-gradient-royal {
+    background-image: linear-gradient(120deg, var(--brand-deep) 0%, var(--brand-royal) 50%, color-mix(in oklab, var(--brand-royal) 35%, white) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-gradient-white {
+    background-image: linear-gradient(120deg, #ffffff 0%, #dbeafe 55%, #93c5fd 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .ring-glow-soft {
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--brand-royal) 18%, transparent),
+      0 12px 40px -16px color-mix(in oklab, var(--brand-royal) 45%, transparent);
+  }
+
+  .grid-pattern {
+    background-image:
+      linear-gradient(to right, color-mix(in oklab, white 10%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, white 10%, transparent) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at center, black 0%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 0%, transparent 75%);
+  }
+
+  .premium-panel {
+    border: 1px solid color-mix(in oklab, var(--brand-royal) 14%, var(--border));
+    background:
+      linear-gradient(180deg, color-mix(in oklab, white 96%, var(--brand-soft)) 0%, white 100%);
+    box-shadow:
+      0 1px 0 color-mix(in oklab, white 80%, transparent) inset,
+      0 24px 60px -32px color-mix(in oklab, var(--brand-night) 35%, transparent);
+  }
+
+  .premium-panel-dark {
+    border: 1px solid color-mix(in oklab, white 14%, transparent);
+    background:
+      linear-gradient(145deg, color-mix(in oklab, var(--brand-night) 92%, var(--brand-royal)) 0%, var(--brand-night) 54%, color-mix(in oklab, var(--brand-deep) 74%, var(--brand-night)) 100%);
+    box-shadow:
+      0 1px 0 color-mix(in oklab, white 10%, transparent) inset,
+      0 30px 80px -42px color-mix(in oklab, var(--brand-royal) 70%, transparent);
+  }
+
+  .brand-ambient {
+    background-image:
+      linear-gradient(115deg, color-mix(in oklab, var(--brand-royal) 30%, transparent) 0%, transparent 28%),
+      linear-gradient(245deg, color-mix(in oklab, var(--brand-gold) 16%, transparent) 0%, transparent 32%),
+      linear-gradient(180deg, var(--brand-night) 0%, color-mix(in oklab, var(--brand-night) 82%, var(--brand-royal)) 100%);
+  }
+
+  .brand-ambient::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, transparent 0%, color-mix(in oklab, white 8%, transparent) 48%, transparent 100%),
+      repeating-linear-gradient(135deg, color-mix(in oklab, white 7%, transparent) 0 1px, transparent 1px 18px);
+    mask-image: linear-gradient(90deg, transparent 0%, black 18%, black 82%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 18%, black 82%, transparent 100%);
+    opacity: .55;
+  }
+
+  .gold-hairline {
+    background: linear-gradient(90deg, transparent 0%, color-mix(in oklab, var(--brand-gold) 70%, white) 48%, transparent 100%);
+  }
+
+  .text-gold-gradient {
+    background-image: linear-gradient(120deg, var(--brand-gold-soft) 0%, var(--brand-gold) 48%, white 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .nav-shell {
+    border-bottom: 1px solid color-mix(in oklab, var(--brand-royal) 12%, transparent);
+    background: color-mix(in oklab, white 88%, transparent);
+    backdrop-filter: saturate(180%) blur(18px);
+    -webkit-backdrop-filter: saturate(180%) blur(18px);
+    box-shadow: 0 18px 45px -30px color-mix(in oklab, var(--brand-night) 38%, transparent);
+  }
+
+  .nav-link-premium {
+    position: relative;
+  }
+  .nav-link-premium::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    right: 50%;
+    bottom: 5px;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--brand-royal), var(--brand-gold));
+    transition: left .25s ease, right .25s ease, opacity .25s ease;
+    opacity: 0;
+  }
+  .nav-link-premium:hover::after,
+  .nav-link-premium[data-active="true"]::after {
+    left: 14px;
+    right: 14px;
+    opacity: 1;
+  }
+
+  .hero-product-stage {
+    background:
+      linear-gradient(145deg, color-mix(in oklab, white 22%, transparent), color-mix(in oklab, white 6%, transparent)),
+      linear-gradient(180deg, color-mix(in oklab, var(--brand-royal) 42%, transparent), transparent 60%);
+    box-shadow:
+      0 1px 0 color-mix(in oklab, white 26%, transparent) inset,
+      0 40px 120px -58px color-mix(in oklab, var(--brand-royal) 90%, transparent);
+  }
+
+  .product-card-premium {
+    box-shadow:
+      0 1px 0 color-mix(in oklab, white 90%, transparent) inset,
+      0 18px 55px -34px color-mix(in oklab, var(--brand-night) 38%, transparent);
+  }
+  .product-card-premium:hover {
+    box-shadow:
+      0 1px 0 color-mix(in oklab, white 90%, transparent) inset,
+      0 30px 70px -34px color-mix(in oklab, var(--brand-royal) 50%, transparent);
+  }
+
+  .soft-section {
+    background:
+      linear-gradient(180deg, color-mix(in oklab, white 84%, var(--brand-soft)) 0%, white 54%, color-mix(in oklab, white 92%, var(--brand-soft)) 100%);
+  }
+
+  .focus-premium:focus-visible {
+    outline: 3px solid color-mix(in oklab, var(--brand-gold) 55%, transparent);
+    outline-offset: 3px;
+  }
+
+  /* === L&A admin utilities (clases legacy mg-* repintadas) === */
+  /* En modo claro: fondo blanco-suave, sidebar azul sólido, gradiente primario azul. */
+  .bg-mg-radial {
+    background-image:
+      radial-gradient(at 0% 0%, color-mix(in oklab, var(--mg-magenta) 6%, transparent) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, color-mix(in oklab, var(--mg-gold) 5%, transparent) 0px, transparent 55%),
+      linear-gradient(180deg, var(--mg-black) 0%, var(--mg-black) 100%);
+  }
+  .bg-mg-sidebar {
+    background-image:
+      linear-gradient(180deg, var(--mg-magenta-deep) 0%, var(--mg-magenta) 100%);
+    /* Dentro del sidebar (azul sólido) el texto y bordes deben ser claros
+       sin importar el modo claro/oscuro del resto del panel. */
+    --mg-text: oklch(1 0 0);
+    --mg-muted: oklch(0.85 0.02 250);
+    --mg-line: oklch(1 0 0 / 14%);
+    --mg-ink: color-mix(in oklab, white 8%, var(--mg-magenta-deep));
+    --mg-ink-soft: color-mix(in oklab, white 14%, var(--mg-magenta-deep));
+    --mg-night: var(--mg-magenta-deep);
+    --mg-pink: var(--mg-gold-soft);
+    color: white;
+  }
+  .bg-mg-sidebar a:hover {
+    background-color: color-mix(in oklab, white 10%, transparent);
+  }
+  .bg-mg-magenta-gradient {
+    background-image: linear-gradient(135deg, var(--mg-magenta) 0%, var(--mg-magenta-soft) 100%);
+  }
+  .bg-mg-gold-gradient {
+    background-image: linear-gradient(135deg, var(--mg-gold-soft) 0%, var(--mg-gold) 50%, var(--mg-gold-deep) 100%);
+  }
+  .text-mg-gold-gradient {
+    background-image: linear-gradient(135deg, var(--mg-gold-soft) 0%, var(--mg-gold) 50%, var(--mg-gold-deep) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-mg-magenta-gradient {
+    background-image: linear-gradient(135deg, var(--mg-magenta-soft) 0%, var(--mg-magenta) 50%, var(--mg-magenta-deep) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .border-mg-gold {
+    border: 1px solid color-mix(in oklab, var(--mg-gold) 45%, transparent);
+  }
+  .glass-mg {
+    background: color-mix(in oklab, var(--mg-ink) 70%, transparent);
+    backdrop-filter: saturate(180%) blur(18px);
+    -webkit-backdrop-filter: saturate(180%) blur(18px);
+    border: 1px solid var(--mg-line);
+  }
+  .glass-mg-strong {
+    background: color-mix(in oklab, var(--mg-night) 85%, transparent);
+    backdrop-filter: saturate(180%) blur(24px);
+    -webkit-backdrop-filter: saturate(180%) blur(24px);
+    border: 1px solid color-mix(in oklab, var(--mg-magenta) 18%, var(--mg-line));
+  }
+  .shadow-mg-glow { box-shadow: var(--shadow-mg-glow); }
+  .shadow-mg-gold { box-shadow: var(--shadow-mg-gold); }
+  .ring-mg-magenta { box-shadow: 0 0 0 1px color-mix(in oklab, var(--mg-magenta) 40%, transparent); }
+  .ring-mg-gold { box-shadow: 0 0 0 1px color-mix(in oklab, var(--mg-gold) 40%, transparent); }
+  .mg-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, color-mix(in oklab, var(--mg-gold) 35%, transparent) 50%, transparent 100%);
+  }
+  .mg-card-hover {
+    transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s, border-color .35s, background .35s;
+  }
+  .mg-card-hover:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in oklab, var(--mg-magenta) 40%, transparent);
+    box-shadow: var(--shadow-mg-glow);
+  }
+  .mg-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+  .mg-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 30%, color-mix(in oklab, var(--mg-gold) 35%, transparent) 50%, transparent 70%);
+    transform: translateX(-100%);
+    animation: mg-shimmer 3.6s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .mg-scrollbar::-webkit-scrollbar { width: 10px; height: 10px; }
+  .mg-scrollbar::-webkit-scrollbar-track { background: transparent; }
+  .mg-scrollbar::-webkit-scrollbar-thumb {
+    background: color-mix(in oklab, var(--mg-magenta) 25%, transparent);
+    border-radius: 999px;
+  }
+  .mg-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in oklab, var(--mg-magenta) 45%, transparent);
+  }
+  .animate-mg-pulse { animation: mg-pulse 2.2s ease-in-out infinite; }
+}
+
+@keyframes mg-shimmer {
+  0% { transform: translateX(-100%); }
+  60%, 100% { transform: translateX(100%); }
+}
+@keyframes mg-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--mg-magenta) 55%, transparent); }
+  50% { box-shadow: 0 0 0 12px color-mix(in oklab, var(--mg-magenta) 0%, transparent); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--brand-royal) 45%, transparent); }
+  50% { box-shadow: 0 0 0 14px color-mix(in oklab, var(--brand-royal) 0%, transparent); }
+}
+@keyframes product-gallery-cycle {
+  0%, 30% { opacity: 1; }
+  42%, 100% { opacity: 0; }
+}
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes shine {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* ============================================================
+   L&A public site — Hero animations / shared utilities
+   ============================================================ */
+:root {
+  --paper: #FBFAF7;
+  --paper-2: #F4F2EC;
+}
+@keyframes la-orbit-spin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+@keyframes la-shimmer-bg {
+  0%, 100% { background-position: 0 0; }
+  50%      { background-position: 100% 0; }
+}
+@keyframes la-float-x-a {
+  0%, 100% { transform: translate(0,0) scale(1); }
+  50%      { transform: translate(-30px,40px) scale(1.08); }
+}
+@keyframes la-float-x-b {
+  0%, 100% { transform: translate(0,0) scale(1); }
+  50%      { transform: translate(40px,-30px) scale(1.1); }
+}
+.la-orbit { animation: la-orbit-spin linear infinite; }
+.la-rotate {
+  animation: la-orbit-spin 60s linear infinite;
+}
+.la-shimmer {
+  background-image: linear-gradient(105deg, #FFFFFF 30%, #F1D89A 60%, #D4A24C 80%, #FFFFFF 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: la-shimmer-bg 5s ease-in-out infinite;
+}
+.la-float-a { animation: la-float-x-a 14s ease-in-out infinite; }
+.la-float-b { animation: la-float-x-b 18s ease-in-out infinite; }
+.la-anim-up { animation: fade-up 0.7s cubic-bezier(.2,.7,.2,1) both; }
+
+/* Marquee horizontal infinito para sección de productos.
+   - Mobile/touch: scroll horizontal nativo (sin animación).
+   - Desktop con hover: animación auto loop, pausa al hover.
+   - prefers-reduced-motion: sin animación. */
+@keyframes la-marquee-x {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.la-marquee {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.la-marquee::-webkit-scrollbar { display: none; }
+.la-marquee-track {
+  width: max-content;
+  will-change: transform;
+}
+@media (hover: hover) and (pointer: fine) {
+  .la-marquee { overflow: hidden; }
+  .la-marquee-track {
+    animation: la-marquee-x 60s linear infinite;
+  }
+  .la-marquee:hover .la-marquee-track,
+  .la-marquee:focus-within .la-marquee-track {
+    animation-play-state: paused;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .la-marquee-track { animation: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .la-orbit, .la-rotate, .la-float-a, .la-float-b, .la-shimmer { animation: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .group:hover .product-gallery-alt { animation: none; }
+  .reveal-grid > * { opacity: 1; transform: none; }
+  .animate-marquee,
+  .animate-shine,
+  .animate-gradient-shift,
+  .animate-float,
+  .animate-float-slow,
+  .animate-spin-slow,
+  .animate-spin-slower { animation: none; }
+}
